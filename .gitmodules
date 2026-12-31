@@ -1,0 +1,3 @@
+[submodule "Mathics3-Package-Combinatorica"]
+	path = Mathics3-Package-Combinatorica
+	url = https://github.com/Mathics3/Mathics3-Package-Combinatorica.git
