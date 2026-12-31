@@ -28,6 +28,7 @@ To get a full list of available commands, read the output of:
 """
 
 import logging
+
 from setuptools import setup
 
 log = logging.getLogger(__name__)
