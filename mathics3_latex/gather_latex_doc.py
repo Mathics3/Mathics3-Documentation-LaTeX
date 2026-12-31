@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Does 2 things which can are necessary for producing LaTeX documentation
 that produces the Mathics3 PDF.
@@ -43,19 +42,20 @@ logfile = None
 ROOT_DATA_DIR: Final[str] = get_srcdir()
 
 # PCL Output location information
-DOC_PCL_DIR: Final[str]  = os.environ.get("DOC_PCL_DIR", ROOT_DATA_DIR)
-DOC_PCL_FILE: Final[str] = os.environ.get("DOC_PCL_FILE",
-                                          osp.join(DOC_PCL_DIR, "doctest_latex_data.pcl"))
+DOC_PCL_DIR: Final[str] = os.environ.get("DOC_PCL_DIR", ROOT_DATA_DIR)
+DOC_PCL_FILE: Final[str] = os.environ.get(
+    "DOC_PCL_FILE", osp.join(DOC_PCL_DIR, "doctest_latex_data.pcl")
+)
 
 # This information is stitched in with information comes from
 # docstrings that are loaded from load Mathics3 builtins and external modules.
+
 
 def main():
     args = build_arg_parser()
 
     doctest_pipeline = DocTestPipeline(
-        args, output_format="latex",
-        data_path=DOC_PCL_FILE
+        args, output_format="latex", data_path=DOC_PCL_FILE
     )
     test_status = doctest_pipeline.status
 
@@ -63,7 +63,10 @@ def main():
         include_sections = set(args.sections.split(","))
         exclude_subsections = set(args.exclude.split(","))
         test_sections(
-            doctest_pipeline, include_sections, exclude_subsections, output_format="latex"
+            doctest_pipeline,
+            include_sections,
+            exclude_subsections,
+            output_format="latex",
         )
     elif args.chapters:
         include_chapters = set(args.chapters.split(","))
@@ -110,9 +113,10 @@ def save_doctest_data(doctest_pipeline: DocTestPipeline):
     doctest_pipeline.print_and_log(
         f"Writing internal document data to {doctest_latex_data_path}"
     )
-    breakpoint()
+    # breakpoint()
     with open(doctest_latex_data_path, "wb") as output_file:
         pickle.dump(output_data, output_file, 4)
+
 
 if __name__ == "__main__":
     import_and_load_builtins()

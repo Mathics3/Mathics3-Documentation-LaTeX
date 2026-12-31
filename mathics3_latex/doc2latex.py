@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """Writes a LaTeX file containing the entire User Manual.
 
 The information for this comes from:
@@ -20,7 +19,7 @@ import os.path as osp
 import subprocess
 import sys
 from argparse import ArgumentParser
-from typing import Final, Optional
+from typing import Final
 
 import mathics
 from mathics import __version__, version_info, version_string
@@ -48,17 +47,18 @@ ROOT_DATA_DIR: Final[str] = get_srcdir()
 # LaTeX Output location information
 DOC_DATA_DIR: Final[str] = os.environ.get("DOC_LATEX_DIR", ROOT_DATA_DIR)
 DOC_LATEX_FILE: Final[str] = os.environ.get(
-    "DOC_LATEX_FILE", osp.join(DOC_DATA_DIR, "documentation.tex"))
+    "DOC_LATEX_FILE", osp.join(DOC_DATA_DIR, "documentation.tex")
+)
 
 # Input PCL file
-DOC_PCL_FILE: Final[str] = os.environ.get("DOC_PCL_FILE",
-                                          osp.join(ROOT_DATA_DIR, "doctest_latex_data.pcl"))
-
+DOC_PCL_FILE: Final[str] = os.environ.get(
+    "DOC_PCL_FILE", osp.join(ROOT_DATA_DIR, "doctest_latex_data.pcl")
+)
 
 
 def read_doctest_data(
     quiet=False, doctest_latex_data_path: str = ""
-) -> Optional[dict[tuple, dict]]:
+) -> dict[tuple, dict] | None:
     """
     Read doctest information from PCL file and return this.
     This is a wrapper around laod_doctest_data().
@@ -121,8 +121,10 @@ def write_latex(
         print(f"Writing Mathics3 Core Version Information to {DOC_VERSION_FILE}")
     with open(DOC_VERSION_FILE, "w") as doc:
         doc.write("%% Mathics3 core version number created via doc2latex.py\n\n")
-        for name, version_str in get_versions().items():
-            doc.write("""\\newcommand{\\%s}{%s}\n""" % (name, version_str))
+        doc.writelines(
+            """\\newcommand{\\%s}{%s}\n""" % (name, version_str)
+            for name, version_str in get_versions().items()
+        )
 
 
 def main():
