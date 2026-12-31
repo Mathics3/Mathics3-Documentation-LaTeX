@@ -12,8 +12,8 @@ that produces the Mathics3 PDF.
 import os
 import os.path as osp
 import pickle
-
 from typing import Final
+
 from mathics.core.load_builtin import import_and_load_builtins
 from mathics.docpipeline import (
     DocTestPipeline,
@@ -22,6 +22,7 @@ from mathics.docpipeline import (
     test_chapters,
     test_sections,
 )
+
 
 def get_srcdir():
     filename = osp.normcase(osp.dirname(osp.abspath(__file__)))

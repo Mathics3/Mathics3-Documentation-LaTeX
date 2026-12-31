@@ -22,11 +22,6 @@ import sys
 from argparse import ArgumentParser
 from typing import Final, Optional
 
-from mpmath import __version__ as mpmathVersion
-from numpy import __version__ as NumPyVersion
-from PIL import __version__ as PILVersion
-from sympy import __version__ as SymPyVersion
-
 import mathics
 from mathics import __version__, version_info, version_string
 from mathics.core.definitions import Definitions
@@ -34,6 +29,10 @@ from mathics.core.load_builtin import import_and_load_builtins
 from mathics.doc.latex_doc import LaTeXMathicsDocumentation
 from mathics.doc.utils import load_doctest_data, open_ensure_dir
 from mathics.eval.pymathics import PyMathicsLoadException, eval_LoadModule
+from mpmath import __version__ as mpmathVersion
+from numpy import __version__ as NumPyVersion
+from PIL import __version__ as PILVersion
+from sympy import __version__ as SymPyVersion
 
 
 def get_srcdir():
