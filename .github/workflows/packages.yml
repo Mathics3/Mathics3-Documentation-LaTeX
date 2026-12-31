@@ -38,7 +38,7 @@ jobs:
           python -m pip install setuptools wheel
           python -m pip install --no-build-isolation -e .[dev]
           remake -x develop
-          cd mathics/Packages/Combinatorica-repo
+          cd Mathics3-Package-Combinatorica
           # If Combinatorica repo changes, we may need the below altered
           # with a branch name, (not HEAD) for testing.
           git pull origin HEAD

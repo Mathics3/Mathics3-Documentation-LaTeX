@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 # version_info contains a list of Python packages
 # and the versions infsalled or "Not installed"
 # if the package is not installed and "No version information"

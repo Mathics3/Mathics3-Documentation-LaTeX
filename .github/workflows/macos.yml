@@ -9,9 +9,6 @@ on:
 
 jobs:
   build:
-    env:
-      LDFLAGS: "-L/usr/local/opt/llvm@14/lib"
-      CPPFLAGS: "-I/usr/local/opt/llvm@14/include"
     runs-on: macos-latest
     strategy:
       matrix:
@@ -25,7 +22,12 @@ jobs:
         python-version: ${{ matrix.python-version }}
     - name: Install OS dependencies
       run: |
-        brew install llvm@14 tesseract remake libmagic
+        brew install pkg-config icu4c llvm@14 tesseract remake libmagic
+        LLVM_PREFIX="$(brew --prefix llvm@14)"
+        ICU_PREFIX="$(brew --prefix icu4c)"
+        echo "LDFLAGS=-L${LLVM_PREFIX}/lib -L${ICU_PREFIX}/lib" >> "$GITHUB_ENV"
+        echo "CPPFLAGS=-I${LLVM_PREFIX}/include -I${ICU_PREFIX}/include" >> "$GITHUB_ENV"
+        echo "PKG_CONFIG_PATH=${ICU_PREFIX}/lib/pkgconfig:${PKG_CONFIG_PATH:-}" >> "$GITHUB_ENV"
     - name: Install Mathics3 dependencies
       run: |
         # We can comment out after next Mathics3-Scanner release
